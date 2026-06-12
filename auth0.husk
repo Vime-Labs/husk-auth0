@@ -1,0 +1,10 @@
+import "husk/jwt" as jwt
+
+// Verifica um token Auth0 (RS256) e retorna os claims.
+// token: valor do header Authorization, com ou sem prefixo "Bearer ".
+// public_key_pem: chave pública RSA em formato PEM (AUTH0_PUBLIC_KEY).
+// Retorna os claims do JWT ou erro se inválido/expirado.
+fn verify(token string, public_key_pem string) (map, error) {
+    let t = replace(token, "Bearer ", "")
+    return jwt.verify(t, public_key_pem)
+}
